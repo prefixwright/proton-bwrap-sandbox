@@ -104,7 +104,7 @@ Be honest with yourself about these:
 
 ## Related
 
-- [libscepad-runtime-missing-fix](https://github.com/rainellard-blip/libscepad-runtime-missing-fix): fix for "The libScePad runtime is missing" in Sony PC ports. Its script works on the prefixes this sandbox creates.
+- [libscepad-runtime-missing-fix](https://github.com/prefixwright/libscepad-runtime-missing-fix): fix for "The libScePad runtime is missing" in Sony PC ports. Its script works on the prefixes this sandbox creates.
 
 ## License
 
