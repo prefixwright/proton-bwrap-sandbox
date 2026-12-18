@@ -93,6 +93,20 @@ Everything the game writes goes into its sandbox folder:
 
 Saves are usually under `home/.proton-compatdata/<appid>/pfx/drive_c/users/steamuser/`. Back that folder up before you delete a sandbox. Set `PROTON_SANDBOX_ROOT` to keep sandboxes somewhere else.
 
+## Achievement trackers
+
+The sandbox has no network and no Steam client, so a tracker can only read what a game writes inside its own prefix, from outside the sandbox. If your tracker can watch extra Wine/Proton prefixes, give it the sandbox root:
+
+```
+~/.local/share/proton-sandbox
+```
+
+It should look for `<name>/home/.proton-compatdata/<appid>/pfx/drive_c` below it. Nothing needs to change in the sandbox, and it stays closed: the tracker reads, the game cannot reach the tracker. A game that writes no achievement file has nothing to show.
+
+## Updates
+
+- **2026-12-18:** the CPU topology (`/sys/devices/system/cpu`) is now visible inside the sandbox. Before this, Wine saw no CPU cores, which could crash games a few minutes in. Update if you use an older copy.
+
 ## What this does not protect against
 
 Be honest with yourself about these:

@@ -130,6 +130,8 @@ echo "Proton:   $PROTON_DIR"
 if [[ ${#SECCOMP_ARGS[@]} -gt 0 ]]; then echo "Seccomp:  $SECCOMP_BPF"; else echo "Seccomp:  off"; fi
 echo
 
+# /sys/devices/system/cpu matters: without it Wine can't count the CPU cores,
+# and engines that size their threads from that (Unreal) can crash in game.
 # --clearenv matters: a launcher like Steam passes LD_LIBRARY_PATH,
 # VK_ICD_FILENAMES and similar that point at paths the sandbox can't see,
 # which breaks Vulkan. PROTON_USE_XALIA=0 avoids an accessibility helper
@@ -142,6 +144,7 @@ exec bwrap \
   --new-session \
   --proc /proc \
   --dev /dev \
+  --ro-bind-try /sys/devices/system/cpu /sys/devices/system/cpu \
   --ro-bind-try /sys/class/drm /sys/class/drm \
   --ro-bind-try /sys/bus/pci /sys/bus/pci \
   "${GPU_ARGS[@]}" \
